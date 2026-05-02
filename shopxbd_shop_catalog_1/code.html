@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-error": "#ffffff",
+                    "on-primary": "#ffffff",
+                    "primary-fixed": "#e9ddff",
+                    "primary": "#4f378a",
+                    "on-primary-container": "#e0d2ff",
+                    "secondary": "#63597c",
+                    "outline": "#7a7582",
+                    "on-secondary-container": "#645a7d",
+                    "outline-variant": "#cbc4d2",
+                    "error-container": "#ffdad6",
+                    "surface-container-highest": "#e6e0e9",
+                    "surface": "#fdf7ff",
+                    "on-secondary-fixed": "#1f1635",
+                    "primary-container": "#6750a4",
+                    "on-background": "#1d1b20",
+                    "surface-container-lowest": "#ffffff",
+                    "on-tertiary-container": "#503d00",
+                    "on-surface-variant": "#494551",
+                    "tertiary-fixed-dim": "#e7c365",
+                    "inverse-surface": "#322f35",
+                    "inverse-on-surface": "#f5eff7",
+                    "secondary-container": "#e1d4fd",
+                    "surface-container-high": "#ece6ee",
+                    "on-primary-fixed-variant": "#4f378a",
+                    "on-tertiary": "#ffffff",
+                    "surface-container": "#f2ecf4",
+                    "tertiary": "#765b00",
+                    "surface-bright": "#fdf7ff",
+                    "on-surface": "#1d1b20",
+                    "on-secondary-fixed-variant": "#4b4263",
+                    "on-error-container": "#93000a",
+                    "background": "#fdf7ff",
+                    "inverse-primary": "#cfbcff",
+                    "secondary-fixed": "#e9ddff",
+                    "on-primary-fixed": "#22005d",
+                    "on-tertiary-fixed-variant": "#594400",
+                    "on-secondary": "#ffffff",
+                    "surface-dim": "#ded8e0",
+                    "tertiary-fixed": "#ffdf93",
+                    "surface-tint": "#6750a4",
+                    "secondary-fixed-dim": "#cdc0e9",
+                    "tertiary-container": "#c9a74d",
+                    "on-tertiary-fixed": "#241a00",
+                    "surface-container-low": "#f8f2fa",
+                    "error": "#ba1a1a",
+                    "surface-variant": "#e6e0e9",
+                    "primary-fixed-dim": "#cfbcff"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "sm": "8px",
+                    "xs": "4px",
+                    "base": "8px",
+                    "lg": "24px",
+                    "gutter": "20px",
+                    "md": "16px",
+                    "xl": "32px",
+                    "container-max": "1280px"
+            },
+            "fontFamily": {
+                    "title-md": ["Inter"],
+                    "body-md": ["Inter"],
+                    "headline-md": ["Inter"],
+                    "headline-lg": ["Inter"],
+                    "title-lg": ["Inter"],
+                    "bengali-support": ["Inter"],
+                    "display": ["Inter"],
+                    "label-lg": ["Inter"],
+                    "body-lg": ["Inter"]
+            },
+            "fontSize": {
+                    "title-md": ["18px", {"lineHeight": "1.4", "fontWeight": "500"}],
+                    "body-md": ["14px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                    "headline-md": ["24px", {"lineHeight": "1.3", "fontWeight": "600"}],
+                    "headline-lg": ["32px", {"lineHeight": "1.25", "fontWeight": "600"}],
+                    "title-lg": ["20px", {"lineHeight": "1.4", "fontWeight": "500"}],
+                    "bengali-support": ["110%", {"lineHeight": "1.8"}],
+                    "display": ["40px", {"lineHeight": "1.2", "fontWeight": "700"}],
+                    "label-lg": ["12px", {"lineHeight": "1", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                    "body-lg": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            display: inline-block;
+            line-height: 1;
+            text-transform: none;
+            letter-spacing: normal;
+            word-wrap: normal;
+            white-space: nowrap;
+            direction: ltr;
+        }
+        .line-clamp-2 {
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+    </style>
+</head>
+<body class="bg-background font-body-md text-on-background min-h-screen flex flex-col">
+<!-- TopNavBar -->
+<header class="bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 shadow-sm sticky top-0 z-50">
+<nav class="flex justify-between items-center px-6 py-3 w-full max-w-7xl mx-auto">
+<div class="flex items-center gap-8">
+<span class="text-2xl font-black text-violet-700 dark:text-violet-400 tracking-tight">Shopxbd</span>
+<div class="hidden md:flex gap-6 font-inter text-sm font-medium">
+<a class="text-violet-700 dark:text-violet-400 font-bold border-b-2 border-violet-700" href="#">Products</a>
+<a class="text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors" href="#">Categories</a>
+<a class="text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors" href="#">Orders</a>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<div class="relative hidden sm:block">
+<input class="bg-slate-100 dark:bg-slate-800 border-none rounded-full px-4 py-2 text-sm focus:ring-2 focus:ring-primary-container w-64" placeholder="Search products..." type="text"/>
+</div>
+<div class="flex items-center gap-2">
+<button class="p-2 text-slate-600 dark:text-slate-400 active:scale-95 duration-150 relative">
+<span class="material-symbols-outlined" data-icon="shopping_cart">shopping_cart</span>
+<span class="absolute top-1 right-1 bg-violet-700 text-white text-[10px] w-4 h-4 flex items-center justify-center rounded-full">3</span>
+</button>
+<button class="p-2 text-slate-600 dark:text-slate-400 active:scale-95 duration-150">
+<span class="material-symbols-outlined" data-icon="local_shipping">local_shipping</span>
+</button>
+<div class="w-8 h-8 rounded-full overflow-hidden border border-slate-200">
+<img alt="Admin Profile" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC5RSae6O6eB6OMOrZJigCH0KVnJYVuXMzPwWa4ybwu8-B1L1rQ8ZcwGLI8rtFrg1xzWL-ctIwfxbO-qJjdIL9Ijhr9p6jNvDQYmwT7dhePaf0ZZhKWJn0qEu35bQ68AMHzsCfRSOHcSV_Kqa7Sz5IVjVJcODLDAURis1KRnnTI25kmaQqSmtFzLpWZWpvfUFF9dkGc4pSXA2h1iEFn1kZf4lJVCY7j_Obb9R5D7xa8lOb0Le8ObdbTKFLuubFt_lvpc5-6p0tpuLk"/>
+</div>
+</div>
+</div>
+</nav>
+</header>
+<main class="flex-grow max-w-7xl mx-auto w-full px-6 py-8 flex flex-col md:flex-row gap-8">
+<!-- Sidebar Filter -->
+<aside class="w-full md:w-64 flex-shrink-0 space-y-8">
+<div class="bg-surface-container-low p-6 rounded-xl border border-outline-variant/30">
+<h3 class="font-title-md text-on-surface mb-4 flex items-center gap-2">
+<span class="material-symbols-outlined text-primary" data-icon="filter_list">filter_list</span>
+                    Filters
+                </h3>
+<!-- Search Box -->
+<div class="mb-6">
+<label class="block text-label-lg text-on-surface-variant mb-2">Search Within</label>
+<div class="relative">
+<input class="w-full bg-white border border-outline-variant rounded-lg px-3 py-2 text-body-md focus:border-primary focus:ring-1 focus:ring-primary outline-none" placeholder="Keyword..." type="text"/>
+<span class="material-symbols-outlined absolute right-3 top-2.5 text-outline text-sm" data-icon="search">search</span>
+</div>
+</div>
+<!-- Category Checkboxes -->
+<div class="mb-6">
+<label class="block text-label-lg text-on-surface-variant mb-3">Categories</label>
+<div class="space-y-2">
+<label class="flex items-center gap-3 cursor-pointer group">
+<input checked="" class="w-4 h-4 rounded text-primary focus:ring-primary border-outline-variant" type="checkbox"/>
+<span class="text-body-md text-on-background group-hover:text-primary">Grocery</span>
+</label>
+<label class="flex items-center gap-3 cursor-pointer group">
+<input checked="" class="w-4 h-4 rounded text-primary focus:ring-primary border-outline-variant" type="checkbox"/>
+<span class="text-body-md text-on-background group-hover:text-primary">Electronics</span>
+</label>
+</div>
+</div>
+<!-- Price Range -->
+<div class="mb-6">
+<label class="block text-label-lg text-on-surface-variant mb-3">Price Range</label>
+<input class="w-full accent-primary cursor-pointer" max="5000" min="0" type="range"/>
+<div class="flex justify-between mt-2 text-label-lg text-on-surface-variant">
+<span>৳0</span>
+<span>৳5,000+</span>
+</div>
+</div>
+<!-- Sorting -->
+<div>
+<label class="block text-label-lg text-on-surface-variant mb-2">Sort By</label>
+<select class="w-full bg-white border border-outline-variant rounded-lg px-3 py-2 text-body-md focus:border-primary outline-none">
+<option>Newest Arrivals</option>
+<option>Price: Low to High</option>
+<option>Price: High to Low</option>
+<option>Top Rated</option>
+</select>
+</div>
+</div>
+<!-- Promotional Banner in Sidebar -->
+<div class="relative rounded-xl overflow-hidden aspect-[4/5] group">
+<img class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" data-alt="A lush and vibrant close-up photograph of fresh organic green vegetables and spices arranged artistically. The lighting is bright and natural, highlighting the deep greens and rich textures of the produce. The overall mood is healthy and inviting, consistent with a premium grocery store's light mode aesthetic. The color palette is dominated by fresh greens and earthy tones." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDu2sxcJXXuXHmM_Xon0V6Yp8bPhoS9GQe_mdCb5oW52Bzh12o9N4wgoZmKit_vz1Fui61gaPGaNGXt6cqtFRmxynN1YA22sWeJTEkOlfSYwp6xRu9Wd4rdqPCcnP2PgvcajguXJ-q2bHh5-58-LlyDhcz9kXTlWk-g1KX2m4XkEwczRAdkhy039WQxbkfkkM-EtQpAme_aig97Jv8AGdj1B0Ew0OMkgrSCX6Jf4n7jZo1fsLp6HSGnnVEVxwhrm1VXSs7MYqPQ3qA"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent flex flex-col justify-end p-6">
+<p class="text-white text-label-lg font-bold">LIMITED OFFER</p>
+<h4 class="text-white font-title-lg mb-2">Premium Grocery Deals</h4>
+<button class="bg-tertiary-container text-on-tertiary-container px-4 py-2 rounded-lg text-label-lg font-bold w-fit">SHOP NOW</button>
+</div>
+</div>
+</aside>
+<!-- Product Grid Area -->
+<section class="flex-grow">
+<div class="flex justify-between items-end mb-6">
+<div>
+<h2 class="text-headline-md font-display text-on-background">Browse Marketplace</h2>
+<p class="text-body-md text-on-surface-variant">Showing 1-12 of 248 products</p>
+</div>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-gutter">
+<!-- Product Card 1: Grocery -->
+<div class="bg-surface-container-lowest rounded-xl border border-outline-variant/30 hover:shadow-lg transition-shadow overflow-hidden group">
+<div class="aspect-square relative overflow-hidden bg-surface-container">
+<img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" data-alt="A high-detail studio photograph of premium chili powder (মরিচ গুঁড়া) in a wooden bowl, surrounded by dried whole red chilies on a clean, white marble surface. The lighting is crisp and commercial-grade, emphasizing the vibrant red color of the spice. The aesthetic is clean and modern, highlighting the purity and freshness of the food product." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDP7joztPp22ROZ95v3s-hcmo3QbpoOnaBO_JnFuY3FKeFTLocCgO-RksTl5eJbyXMsGAwRhTlArPp-vNFPkiNw-EPeEb44bT5sWmhvIEtHcf1y2jwkIAkthUFhi5IYN74aX1-YewIoC2D0N24qd6kzuOBcqjs-KHYPWWhpIewiLub7XgHXVIYONZOOsx3nRfkJzU8BG1uS2HedccNGCY7qO-UOhefeHTWX_rDUFAykef1t6mSWPnwZA0XRUNqI_Q6s8HtBrn1RhoM"/>
+<span class="absolute top-3 left-3 bg-green-100 text-green-800 text-[10px] font-bold px-2 py-1 rounded">GROCERY</span>
+<span class="absolute top-3 right-3 bg-red-100 text-red-800 text-[10px] font-bold px-2 py-1 rounded">20% OFF</span><span class="absolute top-3 right-3 bg-red-100 text-red-800 text-[10px] font-bold px-2 py-1 rounded">15% OFF</span><span class="absolute top-3 right-3 bg-orange-100 text-orange-800 text-[10px] font-bold px-2 py-1 rounded">LIMITED TIME</span><span class="absolute top-3 right-3 bg-red-600 text-white text-[10px] font-bold px-2 py-1 rounded">SALE</span></div>
+<div class="p-4">
+<h3 class="font-title-md text-on-background line-clamp-2 h-12">মরিচ গুঁড়া - Premium Red Chili Powder (500g)</h3>
+<div class="flex items-center gap-1 mt-2 mb-3">
+<span class="material-symbols-outlined text-yellow-500 text-sm" data-icon="star" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-yellow-500 text-sm" data-icon="star" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-yellow-500 text-sm" data-icon="star" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-yellow-500 text-sm" data-icon="star" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-yellow-500 text-sm" data-icon="star">star</span>
+<span class="text-label-lg text-outline-variant ml-1">(42)</span>
+</div>
+<div class="flex justify-between items-center">
+<span class="text-title-lg font-bold text-on-background">৳350</span>
+<button class="bg-green-600 text-white p-2 rounded-lg hover:bg-green-700 active:scale-95 transition-all">
+<span class="material-symbols-outlined" data-icon="add_shopping_cart">add_shopping_cart</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Product Card 2: Electronics -->
+<div class="bg-surface-container-lowest rounded-xl border border-outline-variant/30 hover:shadow-lg transition-shadow overflow-hidden group">
+<div class="aspect-square relative overflow-hidden bg-surface-container">
+<img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" data-alt="A macro shot of a sophisticated industrial stepper motor with metallic finishes and precise copper wiring visible. The motor is placed on a sleek, dark grey tech-oriented surface with cool blue ambient lighting. The visual style is professional and technical, suggesting high quality and durability. The scene is well-lit with focused, high-contrast lighting to highlight the mechanical details." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDbqzRPYsyvUntaFUY42fTq6pv0RNebil3DJWRrhRUxMvkp8ySvR1z74ZCWzOheop_rze5xAE6uwNE8pchqu--VayXPapcfPldciP1QFNVxv9QNR2IWkqgtrZmTpCkXBY0sY3kyaG4HGBd169XEe0S0EqTlSjZna66GagsVN6KJOZmqfY19ovoE7tlETmkMteqWNNj27u5RRKNUlqxKr7wW1Zg71JRJoLt23PfugsdPXfVTKebw3RHAUUuN3GxYMVt14CWKxhn10bo"/>
+<span class="absolute top-3 left-3 bg-blue-100 text-blue-800 text-[10px] font-bold px-2 py-1 rounded">ELECTRONICS</span>
+<span class="absolute top-3 right-3 bg-red-100 text-red-800 text-[10px] font-bold px-2 py-1 rounded">20% OFF</span><span class="absolute top-3 right-3 bg-red-100 text-red-800 text-[10px] font-bold px-2 py-1 rounded">15% OFF</span><span class="absolute top-3 right-3 bg-orange-100 text-orange-800 text-[10px] font-bold px-2 py-1 rounded">LIMITED TIME</span><span class="absolute top-3 right-3 bg-red-600 text-white text-[10px] font-bold px-2 py-1 rounded">SALE</span></div>
+<div class="p-4">
+<h3 class="font-title-md text-on-background line-clamp-2 h-12">High Torque DC Motor for Industrial Use</h3>
+<div class="flex items-center gap-1 mt-2 mb-3">
+<span class="material-symbols-outlined text-yellow-500 text-sm" data-icon="star" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-yellow-500 text-sm" data-icon="star" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-yellow-500 text-sm" data-icon="star" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-yellow-500 text-sm" data-icon="star" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-yellow-500 text-sm" data-icon="star" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="text-label-lg text-outline-variant ml-1">(12)</span>
+</div>
+<div class="flex justify-between items-center">
+<span class="text-title-lg font-bold text-on-background">৳1,250</span>
+<button class="bg-blue-600 text-white p-2 rounded-lg hover:bg-blue-700 active:scale-95 transition-all">
+<span class="material-symbols-outlined" data-icon="add_shopping_cart">add_shopping_cart</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Product Card 3: Grocery -->
+<div class="bg-surface-container-lowest rounded-xl border border-outline-variant/30 hover:shadow-lg transition-shadow overflow-hidden group">
+<div class="aspect-square relative overflow-hidden bg-surface-container">
+<img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" data-alt="A professional food photography shot showing organic coriander powder (ধনিয়া গুঁড়া) overflowing from a small clay pot. The powder has a fine texture and an earthy green-brown hue. Beside the pot are fresh coriander leaves with water droplets, placed on a rustic wooden board. The lighting is soft and diffused, creating a natural and healthy feel for the product." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDqbSC9G9SyKEFAbJDhLdIwJydu_WeJTanaSmcIgMb6ku4vIlmCUtkwUybzZZpMY_t_H0bqXucWRZLGTUg5KnnUcsd3ZVMLwfqumdx_8q1j6KBOEH8UCV-daDsxuwMU0j81zLffGTg6aF5ZGF3_HcssDeo2-w6cyOSwqit7IqNiqElP0xWS4xFXn6hklM4CDBoN7prh0jxfU_qZneslTx300SZW-R_4vYbrQd8v1p1aLAHfeR0twnRgJ_rZFtJGY1gzpEp4x9jUjFQ"/>
+<span class="absolute top-3 left-3 bg-green-100 text-green-800 text-[10px] font-bold px-2 py-1 rounded">GROCERY</span>
+<span class="absolute top-3 right-3 bg-red-100 text-red-800 text-[10px] font-bold px-2 py-1 rounded">20% OFF</span><span class="absolute top-3 right-3 bg-red-100 text-red-800 text-[10px] font-bold px-2 py-1 rounded">15% OFF</span><span class="absolute top-3 right-3 bg-orange-100 text-orange-800 text-[10px] font-bold px-2 py-1 rounded">LIMITED TIME</span><span class="absolute top-3 right-3 bg-red-600 text-white text-[10px] font-bold px-2 py-1 rounded">SALE</span></div>
+<div class="p-4">
+<h3 class="font-title-md text-on-background line-clamp-2 h-12">ধনিয়া গুঁড়া - Fresh Coriander Powder (200g)</h3>
+<div class="flex items-center gap-1 mt-2 mb-3">
+<span class="material-symbols-outlined text-yellow-500 text-sm" data-icon="star" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-yellow-500 text-sm" data-icon="star" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-yellow-500 text-sm" data-icon="star" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-yellow-500 text-sm" data-icon="star" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-yellow-500 text-sm" data-icon="star">star</span>
+<span class="text-label-lg text-outline-variant ml-1">(28)</span>
+</div>
+<div class="flex justify-between items-center">
+<span class="text-title-lg font-bold text-on-background">৳180</span>
+<button class="bg-green-600 text-white p-2 rounded-lg hover:bg-green-700 active:scale-95 transition-all">
+<span class="material-symbols-outlined" data-icon="add_shopping_cart">add_shopping_cart</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Repeat for 12 cards (simplified for display) -->
+<!-- Product Card 4: Electronics (Switch) -->
+<div class="bg-surface-container-lowest rounded-xl border border-outline-variant/30 hover:shadow-lg transition-shadow overflow-hidden group">
+<div class="aspect-square relative overflow-hidden bg-surface-container">
+<img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" data-alt="A high-end, minimalist designer electrical light switch with a matte silver finish mounted on a clean white gallery wall. The switch has a modern, slim profile with a soft LED indicator light. The photography uses shallow depth of field and soft side-lighting to emphasize the premium materials and elegant design. The overall aesthetic is clean, corporate, and modern." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAoCXmh54QO0jXln0yNjNiRzeeJ7qeIIAul25DUiT1UqaLQq00JheBy8QBaOHowNPisMKoN5_VaPX-AGGafCopQJlxHUOHksNyc2jXY_IiYBzyGk4wr7AoWmJdzetNJAyirCozAcnDkFsJ_MW5CxritxSJJZBoxYh_KN7stu685iHDbFoPnDe0VZB55l-2WATRAVRoV3oqP5uRlIk8XFNMkGrZ0GFV8LWRLBUKATQrOrTz5NqwhLF7kUjmdAB9BObE0L6dc9Z1iqq8"/>
+<span class="absolute top-3 left-3 bg-blue-100 text-blue-800 text-[10px] font-bold px-2 py-1 rounded">ELECTRONICS</span>
+<span class="absolute top-3 right-3 bg-red-100 text-red-800 text-[10px] font-bold px-2 py-1 rounded">20% OFF</span><span class="absolute top-3 right-3 bg-red-100 text-red-800 text-[10px] font-bold px-2 py-1 rounded">15% OFF</span><span class="absolute top-3 right-3 bg-orange-100 text-orange-800 text-[10px] font-bold px-2 py-1 rounded">LIMITED TIME</span><span class="absolute top-3 right-3 bg-red-600 text-white text-[10px] font-bold px-2 py-1 rounded">SALE</span></div>
+<div class="p-4">
+<h3 class="font-title-md text-on-background line-clamp-2 h-12">Premium Modular Wall Switch - Platinum Series</h3>
+<div class="flex items-center gap-1 mt-2 mb-3">
+<span class="material-symbols-outlined text-yellow-500 text-sm" data-icon="star" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-yellow-500 text-sm" data-icon="star" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-yellow-500 text-sm" data-icon="star" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-yellow-500 text-sm" data-icon="star" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-yellow-500 text-sm" data-icon="star" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="text-label-lg text-outline-variant ml-1">(156)</span>
+</div>
+<div class="flex justify-between items-center">
+<span class="text-title-lg font-bold text-on-background">৳450</span>
+<button class="bg-blue-600 text-white p-2 rounded-lg hover:bg-blue-700 active:scale-95 transition-all">
+<span class="material-symbols-outlined" data-icon="add_shopping_cart">add_shopping_cart</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Product Card 5: Grocery (Turmeric) -->
+<div class="bg-surface-container-lowest rounded-xl border border-outline-variant/30 hover:shadow-lg transition-shadow overflow-hidden group">
+<div class="aspect-square relative overflow-hidden bg-surface-container">
+<img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" data-alt="A vibrant and saturated close-up of pure turmeric powder in a rustic ceramic bowl, with fresh turmeric roots scattered around it. The golden-orange color of the spice is intense and luminous under warm, bright lighting. The composition is clean and focused, symbolizing purity and high quality in a modern grocery setting. The background is a soft-focus wooden texture." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD8YXrqZj7EiGNO3ogBnsaByArApwbl_9wHfa3JgwShpE01xNbWXEwqqLHBn7BCKkupADm01TWLFfAs6Oh_Vz2PLZ-xBoF0ENeX_VXh3rWd3AVNc8028Ltj9w0KajfkiV-lOGj8m8PXyW1RBOR_MkYUttEiIqJTq9nhi7cp04fPvboUEzjfHTXEseyAuH18nN76Xw3WJx4U2tyY92_onSX_-TjhpaymvmWPOGrL09Q4HO8v8yn2lZS1IsKPHyl2EPiYmRxm946vfs0"/>
+<span class="absolute top-3 left-3 bg-green-100 text-green-800 text-[10px] font-bold px-2 py-1 rounded">GROCERY</span>
+<span class="absolute top-3 right-3 bg-red-100 text-red-800 text-[10px] font-bold px-2 py-1 rounded">20% OFF</span><span class="absolute top-3 right-3 bg-red-100 text-red-800 text-[10px] font-bold px-2 py-1 rounded">15% OFF</span><span class="absolute top-3 right-3 bg-orange-100 text-orange-800 text-[10px] font-bold px-2 py-1 rounded">LIMITED TIME</span><span class="absolute top-3 right-3 bg-red-600 text-white text-[10px] font-bold px-2 py-1 rounded">SALE</span></div>
+<div class="p-4">
+<h3 class="font-title-md text-on-background line-clamp-2 h-12">হলুদ গুঁড়া - Pure Turmeric Powder (400g)</h3>
+<div class="flex items-center gap-1 mt-2 mb-3">
+<span class="material-symbols-outlined text-yellow-500 text-sm" data-icon="star" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-yellow-500 text-sm" data-icon="star" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-yellow-500 text-sm" data-icon="star" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-yellow-500 text-sm" data-icon="star" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-yellow-500 text-sm" data-icon="star">star</span>
+<span class="text-label-lg text-outline-variant ml-1">(89)</span>
+</div>
+<div class="flex justify-between items-center">
+<span class="text-title-lg font-bold text-on-background">৳220</span>
+<button class="bg-green-600 text-white p-2 rounded-lg hover:bg-green-700 active:scale-95 transition-all">
+<span class="material-symbols-outlined" data-icon="add_shopping_cart">add_shopping_cart</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Product Card 6: Electronics (Circuit Breaker) -->
+<div class="bg-surface-container-lowest rounded-xl border border-outline-variant/30 hover:shadow-lg transition-shadow overflow-hidden group">
+<div class="aspect-square relative overflow-hidden bg-surface-container">
+<img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" data-alt="A professional-grade white miniature circuit breaker (MCB) shown against a clean, light gray industrial background. The lighting is even and bright, highlighting the technical markings and high-quality plastic construction of the device. The image conveys safety and reliability for home electrical systems. The aesthetic is purely technical and modern." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAdFoJawd8IAQqFODd-fjg97OvdSrhlfP_1HZOhSwFZwUdfe0mETNBJKUAZ2XlCxqFgpTHV3EV7ALd3eCP6ehMc7uvF6uYPe2P3_n6uzz0Epy9AXqZivBJ5WLjdSgDwwQ9ChBUl6d91Lcczmj9cdb0CfNOTteuu0S8eTnL7nhDM44tnYjZNbhd5btiW3cQf4DGa_qqwS8idjY6U74QDrrokoPg3HstNEAMgbNZdOhfisWjgzKYvkIE80KDhwnkiBoRBTe-elYnuAkY"/>
+<span class="absolute top-3 left-3 bg-blue-100 text-blue-800 text-[10px] font-bold px-2 py-1 rounded">ELECTRONICS</span>
+<span class="absolute top-3 right-3 bg-red-100 text-red-800 text-[10px] font-bold px-2 py-1 rounded">20% OFF</span><span class="absolute top-3 right-3 bg-red-100 text-red-800 text-[10px] font-bold px-2 py-1 rounded">15% OFF</span><span class="absolute top-3 right-3 bg-orange-100 text-orange-800 text-[10px] font-bold px-2 py-1 rounded">LIMITED TIME</span><span class="absolute top-3 right-3 bg-red-600 text-white text-[10px] font-bold px-2 py-1 rounded">SALE</span></div>
+<div class="p-4">
+<h3 class="font-title-md text-on-background line-clamp-2 h-12">Single Pole Miniature Circuit Breaker 32A</h3>
+<div class="flex items-center gap-1 mt-2 mb-3">
+<span class="material-symbols-outlined text-yellow-500 text-sm" data-icon="star" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-yellow-500 text-sm" data-icon="star" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-yellow-500 text-sm" data-icon="star" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-yellow-500 text-sm" data-icon="star" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-yellow-500 text-sm" data-icon="star">star</span>
+<span class="text-label-lg text-outline-variant ml-1">(54)</span>
+</div>
+<div class="flex justify-between items-center">
+<span class="text-title-lg font-bold text-on-background">৳850</span>
+<button class="bg-blue-600 text-white p-2 rounded-lg hover:bg-blue-700 active:scale-95 transition-all">
+<span class="material-symbols-outlined" data-icon="add_shopping_cart">add_shopping_cart</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Product Card 7: Grocery (Basmati Rice) -->
+<div class="bg-surface-container-lowest rounded-xl border border-outline-variant/30 hover:shadow-lg transition-shadow overflow-hidden group">
+<div class="aspect-square relative overflow-hidden bg-surface-container">
+<img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" data-alt="A beautiful close-up photograph of long-grain Basmati rice falling into a wooden bowl. Each grain is distinct and pearly white. The background is soft and minimalist, with a warm, natural lighting setup that suggests wholesome, high-quality food. The composition is elegant and evokes a sense of premium culinary tradition." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCA_yjAs4Vdoa97f9-momNa3ZwZdYsldQZDJzIRn8wy4LfAdFkub3Ie5o85oouTOR0SHmIkjemUn5gYnHCHsu93_4vHhgq7ZO9ETtCvL1tkCOiCihHnj5wX9S6227qaHMwNB9KSr9sPCn4rgRS1gnbw7B7VnOWMLGt1LzAl5eQrLyfYNhax4QKBZOim-3jq0HCPzHu8LiVXM0J-ZisZ3qOwOy_95Cbdh6HY6AI8YWmjL8pBgUj8P5d_KWyYz8LzEkMG6vDDlLvtvyY"/>
+<span class="absolute top-3 left-3 bg-green-100 text-green-800 text-[10px] font-bold px-2 py-1 rounded">GROCERY</span>
+<span class="absolute top-3 right-3 bg-red-100 text-red-800 text-[10px] font-bold px-2 py-1 rounded">20% OFF</span><span class="absolute top-3 right-3 bg-red-100 text-red-800 text-[10px] font-bold px-2 py-1 rounded">15% OFF</span><span class="absolute top-3 right-3 bg-orange-100 text-orange-800 text-[10px] font-bold px-2 py-1 rounded">LIMITED TIME</span><span class="absolute top-3 right-3 bg-red-600 text-white text-[10px] font-bold px-2 py-1 rounded">SALE</span></div>
+<div class="p-4">
+<h3 class="font-title-md text-on-background line-clamp-2 h-12">Premium Long Grain Basmati Rice (5kg)</h3>
+<div class="flex items-center gap-1 mt-2 mb-3">
+<span class="material-symbols-outlined text-yellow-500 text-sm" data-icon="star" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-yellow-500 text-sm" data-icon="star" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-yellow-500 text-sm" data-icon="star" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-yellow-500 text-sm" data-icon="star" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-yellow-500 text-sm" data-icon="star" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="text-label-lg text-outline-variant ml-1">(210)</span>
+</div>
+<div class="flex justify-between items-center">
+<span class="text-title-lg font-bold text-on-background">৳1,150</span>
+<button class="bg-green-600 text-white p-2 rounded-lg hover:bg-green-700 active:scale-95 transition-all">
+<span class="material-symbols-outlined" data-icon="add_shopping_cart">add_shopping_cart</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Product Card 8: Electronics (Soldering Iron) -->
+<div class="bg-surface-container-lowest rounded-xl border border-outline-variant/30 hover:shadow-lg transition-shadow overflow-hidden group">
+<div class="aspect-square relative overflow-hidden bg-surface-container">
+<img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" data-alt="A precision digital soldering station with a slim, ergonomic soldering iron on its stand. The station has an illuminated LED temperature display. The scene is set on a professional electronic repair workbench with a blue anti-static mat. The lighting is focused and clean, highlighting the high-tech nature of the tool." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAeKcnCdpyTQwM7QQJPVjbqclI4NR-yQZlsFa6si2q1aJKI8y2cejynXrMMoWWRBcE5GDh71w21FSlkGiJ0djDjzRKybl0VZvFqItV7d7JxqjTTTogq4DLw3TdbVZxYBXV2oLxsbflEag4nEZOH63ygXU3yyOEqlCAhjJdaoxxsBxwX9FmygNE-qCsI31TbMqDUxaIUNnLWAl4NaHC_OJASuyITGn7F1f_hE0JYlLfH6unF6PfKjTM9qxOmeXGqi1eyMfsF_12TAik"/>
+<span class="absolute top-3 left-3 bg-blue-100 text-blue-800 text-[10px] font-bold px-2 py-1 rounded">ELECTRONICS</span>
+<span class="absolute top-3 right-3 bg-red-100 text-red-800 text-[10px] font-bold px-2 py-1 rounded">20% OFF</span><span class="absolute top-3 right-3 bg-red-100 text-red-800 text-[10px] font-bold px-2 py-1 rounded">15% OFF</span><span class="absolute top-3 right-3 bg-orange-100 text-orange-800 text-[10px] font-bold px-2 py-1 rounded">LIMITED TIME</span><span class="absolute top-3 right-3 bg-red-600 text-white text-[10px] font-bold px-2 py-1 rounded">SALE</span></div>
+<div class="p-4">
+<h3 class="font-title-md text-on-background line-clamp-2 h-12">Digital Controlled Precision Soldering Station</h3>
+<div class="flex items-center gap-1 mt-2 mb-3">
+<span class="material-symbols-outlined text-yellow-500 text-sm" data-icon="star" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-yellow-500 text-sm" data-icon="star" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-yellow-500 text-sm" data-icon="star" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-yellow-500 text-sm" data-icon="star" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-yellow-500 text-sm" data-icon="star">star</span>
+<span class="text-label-lg text-outline-variant ml-1">(34)</span>
+</div>
+<div class="flex justify-between items-center">
+<span class="text-title-lg font-bold text-on-background">৳3,400</span>
+<button class="bg-blue-600 text-white p-2 rounded-lg hover:bg-blue-700 active:scale-95 transition-all">
+<span class="material-symbols-outlined" data-icon="add_shopping_cart">add_shopping_cart</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Product Card 9: Grocery (Mustard Oil) -->
+<div class="bg-surface-container-lowest rounded-xl border border-outline-variant/30 hover:shadow-lg transition-shadow overflow-hidden group">
+<div class="aspect-square relative overflow-hidden bg-surface-container">
+<img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" data-alt="A glass bottle of golden, cold-pressed mustard oil with whole black mustard seeds surrounding it. The lighting is warm and golden, passing through the liquid to create a beautiful glow. The background is a rustic wooden surface, conveying a sense of authentic, traditional extraction methods and purity. The overall mood is warm and inviting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDsrbW0Kg3hWWYsPeQ0RdNLHqCn0BThw8U6EdgJIQt9GQAEDBtQ5iuNDemcP6PTHRR8sUyf_NqAzFdXdTSEvnUFs9BBNrgDy6IPKmgDdPblx9Gv6qXZ_kPQcxJlppY5OrNCAQ5nyZuoH0Cfytw_o7aNFcg7soIyvJh_XNNnTjyQJCXfRiuHQXfNF2IZAsNrEHLCgmjyqot6TQ9MgfCQhTUM_eMV0WOMfOr9nai9q6UX3z0rbAb7Ft-XVmbu-vHogluhldgNagTntwI"/>
+<span class="absolute top-3 left-3 bg-green-100 text-green-800 text-[10px] font-bold px-2 py-1 rounded">GROCERY</span>
+<span class="absolute top-3 right-3 bg-red-100 text-red-800 text-[10px] font-bold px-2 py-1 rounded">20% OFF</span><span class="absolute top-3 right-3 bg-red-100 text-red-800 text-[10px] font-bold px-2 py-1 rounded">15% OFF</span><span class="absolute top-3 right-3 bg-orange-100 text-orange-800 text-[10px] font-bold px-2 py-1 rounded">LIMITED TIME</span><span class="absolute top-3 right-3 bg-red-600 text-white text-[10px] font-bold px-2 py-1 rounded">SALE</span></div>
+<div class="p-4">
+<h3 class="font-title-md text-on-background line-clamp-2 h-12">Pure Wood-Pressed Mustard Oil (1 Litre)</h3>
+<div class="flex items-center gap-1 mt-2 mb-3">
+<span class="material-symbols-outlined text-yellow-500 text-sm" data-icon="star" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-yellow-500 text-sm" data-icon="star" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-yellow-500 text-sm" data-icon="star" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-yellow-500 text-sm" data-icon="star" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-yellow-500 text-sm" data-icon="star" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="text-label-lg text-outline-variant ml-1">(115)</span>
+</div>
+<div class="flex justify-between items-center">
+<span class="text-title-lg font-bold text-on-background">৳280</span>
+<button class="bg-green-600 text-white p-2 rounded-lg hover:bg-green-700 active:scale-95 transition-all">
+<span class="material-symbols-outlined" data-icon="add_shopping_cart">add_shopping_cart</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Product Card 10: Electronics (Multimeter) -->
+<div class="bg-surface-container-lowest rounded-xl border border-outline-variant/30 hover:shadow-lg transition-shadow overflow-hidden group">
+<div class="aspect-square relative overflow-hidden bg-surface-container">
+<img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" data-alt="A professional digital multimeter with orange protective casing and black probes. The device is measuring a circuit board, with the screen displaying clear digital readings. The lighting is bright and even, suited for a product catalog. The image highlights the accuracy and essential nature of the tool for electronic testing and diagnostics." src="https://lh3.googleusercontent.com/aida-public/AB6AXuArUSMXlvbjyn_or4nmyxD-KACCwhOj_1WZqxFad4vXbn7XLeqmjy4_BXmzY963B1_CoCWiITi71-F06BB6TfsThv6wa0BM32GnSCAAFpEoxPO4CAkej1F2PTyVxeC11tmYgeyLIHpu7wccXd3MMaruHuFK-qCqI9yz6Ns9XEBdz7U1u2B-kQSZmhhh2zxBz-FkWBh_n6C_-aMMZjDZsvvl81NI4Xr4xz39dD0Om9eyAxQvV2MjRu1T8OO7-LzPTAq0n_jbX3o5BPw"/>
+<span class="absolute top-3 left-3 bg-blue-100 text-blue-800 text-[10px] font-bold px-2 py-1 rounded">ELECTRONICS</span>
+<span class="absolute top-3 right-3 bg-red-100 text-red-800 text-[10px] font-bold px-2 py-1 rounded">20% OFF</span><span class="absolute top-3 right-3 bg-red-100 text-red-800 text-[10px] font-bold px-2 py-1 rounded">15% OFF</span><span class="absolute top-3 right-3 bg-orange-100 text-orange-800 text-[10px] font-bold px-2 py-1 rounded">LIMITED TIME</span><span class="absolute top-3 right-3 bg-red-600 text-white text-[10px] font-bold px-2 py-1 rounded">SALE</span></div>
+<div class="p-4">
+<h3 class="font-title-md text-on-background line-clamp-2 h-12">True RMS Digital Multimeter with Auto-Ranging</h3>
+<div class="flex items-center gap-1 mt-2 mb-3">
+<span class="material-symbols-outlined text-yellow-500 text-sm" data-icon="star" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-yellow-500 text-sm" data-icon="star" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-yellow-500 text-sm" data-icon="star" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-yellow-500 text-sm" data-icon="star" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-yellow-500 text-sm" data-icon="star">star</span>
+<span class="text-label-lg text-outline-variant ml-1">(27)</span>
+</div>
+<div class="flex justify-between items-center">
+<span class="text-title-lg font-bold text-on-background">৳1,950</span>
+<button class="bg-blue-600 text-white p-2 rounded-lg hover:bg-blue-700 active:scale-95 transition-all">
+<span class="material-symbols-outlined" data-icon="add_shopping_cart">add_shopping_cart</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Product Card 11: Grocery (Honey) -->
+<div class="bg-surface-container-lowest rounded-xl border border-outline-variant/30 hover:shadow-lg transition-shadow overflow-hidden group">
+<div class="aspect-square relative overflow-hidden bg-surface-container">
+<img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" data-alt="A jar of thick, organic raw honey with a wooden dipper dripping liquid gold honey back into the jar. The scene is illuminated by warm, soft morning light, creating a cozy and natural atmosphere. Small honeycomb fragments are visible nearby on a clean kitchen counter. The aesthetic is focused on health, natural sweetness, and premium food quality." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBpGhB5q8XH-32B3OAi11_OumzIrZfYvKFXeRYJ1NKDN5Lk6D4MrMrDAyIXzLA5xJxksIwcPrmetxfKGcJWjZ7DPf65t8fU3qiJXP1xQklT2TdMJI34bphinO7iAeJA1aU7DxPXOa-E2QqKnKrkcMdIKv9q15XRA2JNvQE5FWdJCPJZc8nt9vXeVkYb7W1DpMVi650V-rPPbc9y55vJ4d3l0SCMlgzdawA0gNIP6tA1QtPvM6eVTefyf3fv5GD-4cJKJ_JTzn_2gvQ"/>
+<span class="absolute top-3 left-3 bg-green-100 text-green-800 text-[10px] font-bold px-2 py-1 rounded">GROCERY</span>
+<span class="absolute top-3 right-3 bg-red-100 text-red-800 text-[10px] font-bold px-2 py-1 rounded">20% OFF</span><span class="absolute top-3 right-3 bg-red-100 text-red-800 text-[10px] font-bold px-2 py-1 rounded">15% OFF</span><span class="absolute top-3 right-3 bg-orange-100 text-orange-800 text-[10px] font-bold px-2 py-1 rounded">LIMITED TIME</span><span class="absolute top-3 right-3 bg-red-600 text-white text-[10px] font-bold px-2 py-1 rounded">SALE</span></div>
+<div class="p-4">
+<h3 class="font-title-md text-on-background line-clamp-2 h-12">Pure Raw Honey - Sundarban Special (500g)</h3>
+<div class="flex items-center gap-1 mt-2 mb-3">
+<span class="material-symbols-outlined text-yellow-500 text-sm" data-icon="star" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-yellow-500 text-sm" data-icon="star" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-yellow-500 text-sm" data-icon="star" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-yellow-500 text-sm" data-icon="star" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-yellow-500 text-sm" data-icon="star" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="text-label-lg text-outline-variant ml-1">(312)</span>
+</div>
+<div class="flex justify-between items-center">
+<span class="text-title-lg font-bold text-on-background">৳680</span>
+<button class="bg-green-600 text-white p-2 rounded-lg hover:bg-green-700 active:scale-95 transition-all">
+<span class="material-symbols-outlined" data-icon="add_shopping_cart">add_shopping_cart</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Product Card 12: Electronics (Voltage Stabilizer) -->
+<div class="bg-surface-container-lowest rounded-xl border border-outline-variant/30 hover:shadow-lg transition-shadow overflow-hidden group">
+<div class="aspect-square relative overflow-hidden bg-surface-container">
+<img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" data-alt="A modern, sleek automatic voltage stabilizer with a digital readout, shown in a clean home living room environment. The device has a professional matte black finish. The lighting is soft and residential, highlighting how the appliance fits seamlessly into a modern home setup. The image emphasizes protection and reliability for expensive home electronics." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBjBgMt_R5Pja6D8GkvqXNvUDtBXeF66H6CSKJxJl9RO_m2bjneq81IbXDbPk9KrTzuCbs3eaeAxEOeO7t0Dx3ZiF1TISfSCBnAk8V90Gagxs_Ne7RKmnLSAhvxyh4Gkf1Ozvv8te3rxlkKSISs85bsQNji1abX5LJUxpLlwHmv3jVpgP2YOcQ-qgXmcR_1RPMU5Vb1jBq5d26onnlwyxo9RL30PT0EuYBkq0XZiA3ysOyomRUq-YmiaLeeZbUkVZ9tqW0c1Ntbkc8"/>
+<span class="absolute top-3 left-3 bg-blue-100 text-blue-800 text-[10px] font-bold px-2 py-1 rounded">ELECTRONICS</span>
+<span class="absolute top-3 right-3 bg-red-100 text-red-800 text-[10px] font-bold px-2 py-1 rounded">20% OFF</span><span class="absolute top-3 right-3 bg-red-100 text-red-800 text-[10px] font-bold px-2 py-1 rounded">15% OFF</span><span class="absolute top-3 right-3 bg-orange-100 text-orange-800 text-[10px] font-bold px-2 py-1 rounded">LIMITED TIME</span><span class="absolute top-3 right-3 bg-red-600 text-white text-[10px] font-bold px-2 py-1 rounded">SALE</span></div>
+<div class="p-4">
+<h3 class="font-title-md text-on-background line-clamp-2 h-12">Automatic Voltage Stabilizer for Refrigerators</h3>
+<div class="flex items-center gap-1 mt-2 mb-3">
+<span class="material-symbols-outlined text-yellow-500 text-sm" data-icon="star" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-yellow-500 text-sm" data-icon="star" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-yellow-500 text-sm" data-icon="star" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-yellow-500 text-sm" data-icon="star" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-yellow-500 text-sm" data-icon="star">star</span>
+<span class="text-label-lg text-outline-variant ml-1">(19)</span>
+</div>
+<div class="flex justify-between items-center">
+<span class="text-title-lg font-bold text-on-background">৳2,100</span>
+<button class="bg-blue-600 text-white p-2 rounded-lg hover:bg-blue-700 active:scale-95 transition-all">
+<span class="material-symbols-outlined" data-icon="add_shopping_cart">add_shopping_cart</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Pagination -->
+<div class="mt-12 flex justify-center items-center gap-2">
+<button class="p-2 rounded-lg border border-outline-variant text-on-surface hover:bg-surface-container transition-colors disabled:opacity-50">
+<span class="material-symbols-outlined" data-icon="chevron_left">chevron_left</span>
+</button>
+<button class="w-10 h-10 rounded-lg bg-primary text-on-primary font-bold">1</button>
+<button class="w-10 h-10 rounded-lg border border-outline-variant text-on-surface hover:bg-surface-container transition-colors font-medium">2</button>
+<button class="w-10 h-10 rounded-lg border border-outline-variant text-on-surface hover:bg-surface-container transition-colors font-medium">3</button>
+<span class="px-2 text-outline-variant">...</span>
+<button class="w-10 h-10 rounded-lg border border-outline-variant text-on-surface hover:bg-surface-container transition-colors font-medium">12</button>
+<button class="p-2 rounded-lg border border-outline-variant text-on-surface hover:bg-surface-container transition-colors">
+<span class="material-symbols-outlined" data-icon="chevron_right">chevron_right</span>
+</button>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="bg-slate-100 dark:bg-slate-950 border-t border-slate-200 dark:border-slate-800">
+<div class="grid grid-cols-1 md:grid-cols-4 gap-8 px-6 py-12 max-w-7xl mx-auto">
+<div class="space-y-4">
+<span class="font-bold text-lg text-slate-900 dark:text-white">Shopxbd</span>
+<p class="text-slate-500 dark:text-slate-400 font-inter text-xs uppercase tracking-wider leading-relaxed">
+                    Connecting traditional Bangladeshi quality with modern digital convenience. Your trusted destination for groceries and electronics.
+                </p>
+<div class="flex gap-4">
+<button class="w-8 h-8 rounded-full bg-slate-200 dark:bg-slate-800 flex items-center justify-center text-slate-600 dark:text-slate-400 hover:text-violet-600 transition-colors">
+<span class="material-symbols-outlined text-sm" data-icon="facebook">social_leaderboard</span>
+</button>
+<button class="w-8 h-8 rounded-full bg-slate-200 dark:bg-slate-800 flex items-center justify-center text-slate-600 dark:text-slate-400 hover:text-violet-600 transition-colors">
+<span class="material-symbols-outlined text-sm" data-icon="public">public</span>
+</button>
+</div>
+</div>
+<div>
+<h4 class="font-bold text-slate-900 dark:text-white mb-4 text-xs uppercase tracking-widest">Shop Categories</h4>
+<ul class="space-y-2 font-inter text-xs uppercase tracking-wider">
+<li><a class="text-slate-500 dark:text-slate-400 hover:text-violet-600 underline transition-colors" href="#">Grocery</a></li>
+<li><a class="text-slate-500 dark:text-slate-400 hover:text-violet-600 underline transition-colors" href="#">Electronics</a></li>
+<li><a class="text-slate-500 dark:text-slate-400 hover:text-violet-600 underline transition-colors" href="#">Home Appliances</a></li>
+<li><a class="text-slate-500 dark:text-slate-400 hover:text-violet-600 underline transition-colors" href="#">Personal Care</a></li>
+</ul>
+</div>
+<div>
+<h4 class="font-bold text-slate-900 dark:text-white mb-4 text-xs uppercase tracking-widest">Support</h4>
+<ul class="space-y-2 font-inter text-xs uppercase tracking-wider">
+<li><a class="text-slate-500 dark:text-slate-400 hover:text-violet-600 underline transition-colors" href="#">About Us</a></li>
+<li><a class="text-slate-500 dark:text-slate-400 hover:text-violet-600 underline transition-colors" href="#">Contact</a></li>
+<li><a class="text-slate-500 dark:text-slate-400 hover:text-violet-600 underline transition-colors" href="#">Privacy Policy</a></li>
+<li><a class="text-slate-500 dark:text-slate-400 hover:text-violet-600 underline transition-colors" href="#">Refund Policy</a></li>
+</ul>
+</div>
+<div>
+<h4 class="font-bold text-slate-900 dark:text-white mb-4 text-xs uppercase tracking-widest">Quick Actions</h4>
+<ul class="space-y-2 font-inter text-xs uppercase tracking-wider">
+<li><a class="text-slate-500 dark:text-slate-400 hover:text-violet-600 underline transition-colors" href="#">Order Tracking</a></li>
+<li><a class="text-slate-500 dark:text-slate-400 hover:text-violet-600 underline transition-colors" href="#">Merchant Login</a></li>
+<li><a class="text-slate-500 dark:text-slate-400 hover:text-violet-600 underline transition-colors" href="#">Help Center</a></li>
+</ul>
+</div>
+</div>
+<div class="border-t border-slate-200 dark:border-slate-800 py-6 px-6 text-center">
+<p class="font-inter text-xs uppercase tracking-wider text-slate-500 dark:text-slate-400">© 2024 Shopxbd E-commerce. All rights reserved.</p>
+</div>
+</footer>
+<!-- WhatsApp Floating Button -->
+<a class="fixed bottom-8 right-8 bg-[#25D366] text-white px-6 py-3 rounded-full shadow-xl flex items-center gap-3 hover:scale-105 transition-transform z-40" href="#">
+<span class="material-symbols-outlined" data-icon="chat" style="font-variation-settings: 'FILL' 1;">chat</span>
+<span class="font-bold text-sm">Chat with us / আমাদের সাথে চ্যাট করুন</span>
+</a>
+</body></html>
